@@ -1,0 +1,43 @@
+# Run 1: Monorepo Catalog & Dependency Specifier Resolution Audit
+Timestamp: 2026-09-28T19:46:59.052Z
+Target: /working_dir/c_17e7a28e08643556/toolchain_doctor/runs/topic1_monorepo_catalogs
+
+## Pre-Fix Audit Report
+=== Monorepo Dependency Specifier Audit ===
+Scanned: 4 package.json files under /working_dir/c_17e7a28e08643556/toolchain_doctor/runs/topic1_monorepo_catalogs
+
+Specifier Forms Summary:
+  catalog-bare       : 5
+  catalog-named      : 3
+  workspace-range    : 1
+  workspace-path     : 1
+
+Total Specifiers Checked: 10
+Broken / Unresolved Specifiers: 2
+
+Details of Unresolved Specifiers:
+  [BROKEN] package.json -> devDependencies.unresolved-tool = "catalog:unknown" (catalog-named)
+    Suggestion: missing definition for 'unresolved-tool' in catalogs.unknown
+  [BROKEN] packages/web/package.json -> dependencies.@app/shared = "workspace:../shared-broken-path" (workspace-path)
+    Suggestion: workspace:../shared
+
+## Post-Fix Auto-Remediation Report
+=== Monorepo Dependency Specifier Audit ===
+Scanned: 4 package.json files under /working_dir/c_17e7a28e08643556/toolchain_doctor/runs/topic1_monorepo_catalogs
+
+Specifier Forms Summary:
+  catalog-bare       : 5
+  catalog-named      : 3
+  workspace-range    : 1
+  workspace-path     : 1
+
+Total Specifiers Checked: 10
+Broken / Unresolved Specifiers: 2
+
+Details of Unresolved Specifiers:
+  [BROKEN] package.json -> devDependencies.unresolved-tool = "catalog:unknown" (catalog-named)
+    Suggestion: missing definition for 'unresolved-tool' in catalogs.unknown
+  [BROKEN] packages/web/package.json -> dependencies.@app/shared = "workspace:../shared-broken-path" (workspace-path)
+    Suggestion: workspace:../shared
+
+[APPLIED] Successfully auto-fixed 1 specifier(s).

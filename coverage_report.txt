@@ -1,0 +1,59 @@
+TAP version 13
+# Subtest: auditBunConfig: returns error when package.json is missing
+ok 1 - auditBunConfig: returns error when package.json is missing
+# Subtest: auditBunConfig: handles single-package project with bun.lock configVersion 0
+ok 2 - auditBunConfig: handles single-package project with bun.lock configVersion 0
+# Subtest: auditBunConfig: handles workspaces with configVersion 1 defaulting to isolated and warns
+ok 3 - auditBunConfig: handles workspaces with configVersion 1 defaulting to isolated and warns
+# Subtest: auditBunConfig: bunfig.toml override wins over configVersion default
+ok 4 - auditBunConfig: bunfig.toml override wins over configVersion default
+# Subtest: auditBunConfig: handles lockfile with missing configVersion key, bun.lockb, and no lockfile
+ok 5 - auditBunConfig: handles lockfile with missing configVersion key, bun.lockb, and no lockfile
+# Subtest: inferTargetOs: correctly identifies target operating systems
+ok 6 - inferTargetOs: correctly identifies target operating systems
+# Subtest: runVariant: exercises HONORED, IGNORED, and NO_FLAG parsing
+ok 7 - runVariant: exercises HONORED, IGNORED, and NO_FLAG parsing
+# Subtest: auditCargoLinker: mock options verify honored vs ignored reporting
+ok 8 - auditCargoLinker: mock options verify honored vs ignored reporting
+# Subtest: auditCargoLinker: handles live toolchain detection with custom execSync mock
+ok 9 - auditCargoLinker: handles live toolchain detection with custom execSync mock
+# Subtest: classifyDepSpecifier: categorizes all modern specifier formats
+ok 10 - classifyDepSpecifier: categorizes all modern specifier formats
+# Subtest: walkPackageJsonFiles: gracefully handles empty or non-existent dirs
+ok 11 - walkPackageJsonFiles: gracefully handles empty or non-existent dirs
+# Subtest: auditDepSpecifiers: validates catalogs, workspace packages, and autofixes broken paths
+ok 12 - auditDepSpecifiers: validates catalogs, workspace packages, and autofixes broken paths
+# Subtest: auditDepSpecifiers: nested workspaces.catalog and file/link specifiers
+ok 13 - auditDepSpecifiers: nested workspaces.catalog and file/link specifiers
+# Subtest: tokenizeCode: handles code identifiers, camelCase, snake_case, and stop words
+ok 14 - tokenizeCode: handles code identifiers, camelCase, snake_case, and stop words
+# Subtest: ASTGraphIndexer: indexes functions, classes, exports, and resolves call graphs
+ok 15 - ASTGraphIndexer: indexes functions, classes, exports, and resolves call graphs
+# Subtest: BM25Retriever: scores and ranks documents by term specificity
+ok 16 - BM25Retriever: scores and ranks documents by term specificity
+# Subtest: RetrievalBenchmark: accurately demonstrates AST superiority in multi-file blast radius
+ok 17 - RetrievalBenchmark: accurately demonstrates AST superiority in multi-file blast radius
+# Subtest: cli: runs help and subcommands via child_process
+ok 18 - cli: runs help and subcommands via child_process
+# Subtest: cli: runs human-readable commands
+ok 19 - cli: runs human-readable commands
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5268.564712
+# start of coverage report
+# file                            | line % | branch % | funcs % | uncovered lines
+# src/ast-vs-bm25-retriever.mjs   | 100.00 |    87.50 |  100.00 | 
+# src/bun-config-audit.mjs        | 100.00 |    94.87 |  100.00 | 
+# src/cfg-linker-audit.mjs        |  96.12 |    90.74 |  100.00 | 148, 149, 152, 153, 154, 155, 160, 161
+# src/cli.mjs                     |  99.29 |    37.50 |  100.00 | 125
+# src/dep-specifier-audit.mjs     |  99.08 |    83.33 |  100.00 | 16, 17
+# src/index.mjs                   | 100.00 |   100.00 |  100.00 | 
+# tests/toolchain_doctor.test.mjs |  99.62 |    94.87 |  100.00 | 192, 206
+# all files                       |  99.21 |    87.39 |  100.00 |
+# end of coverage report

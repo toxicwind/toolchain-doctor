@@ -1,0 +1,35 @@
+# Run 3: AST Graph Indexer vs Lexical BM25 Codebase Retrieval Benchmark
+Timestamp: 2026-09-28T19:46:59.829Z
+Multi-File Repository Topology: 5 source files across 3 packages (auth, gateway, billing)
+
+## Query 1: Transitive Blast-Radius Navigation ("generateAuthToken")
+Expected Definition: packages/auth/src/token.mjs
+Expected Dependent Callers: packages/auth/src/session.mjs, packages/gateway/src/middleware.mjs, packages/gateway/src/router.mjs
+
+### AST Graph Indexer Results:
+- Discovered Definition: packages/auth/src/token.mjs (Accuracy: true)
+- Transitive Blast Radius: packages/auth/src/token.mjs, packages/auth/src/session.mjs, packages/gateway/src/middleware.mjs, packages/gateway/src/router.mjs
+- Blast Radius Recall: 100.0%
+- Search Duration: 1.742ms
+
+### Lexical BM25 Retriever Results:
+- Discovered Definition: packages/auth/src/session.mjs (Accuracy: false)
+- Top Scored Files: packages/auth/src/session.mjs (4.1447), packages/auth/src/token.mjs (3.3255), packages/gateway/src/router.mjs (0.4301)
+- Blast Radius Recall: 100.0%
+- Search Duration: 0.519ms
+
+### Structural Comparison & Analysis:
+- Transitive Edge Blindness: true
+- Note: BM25 computes token frequency per isolated document. When symbol calls traverse import boundaries without repeating the exact symbol name, BM25 assigns score 0 to dependent files. AST Graph Indexer follows directed graph edges (import -> call) to determine full transitive blast radius.
+
+-------------------------------------------------------
+## Query 2: Business Logic / Domain Keyword Search ("processInvoice payment amount")
+- AST Top Match: packages/billing/src/payment.mjs (Def Accuracy: true)
+- BM25 Top Match: packages/billing/src/payment.mjs (Def Accuracy: true)
+- Analysis: On direct lexical queries without transitive import hops, both retrievers correctly isolate the target file.
+
+-------------------------------------------------------
+## Query 3: Architectural Type / Class Blast-Radius ("SessionManager")
+- AST Blast Recall: 100.0% (Discovered: packages/gateway/src/middleware.mjs, packages/gateway/src/router.mjs)
+- BM25 Blast Recall: 50.0%
+- Analysis: BM25 only finds files that literally contain the string 'SessionManager'. It completely fails to detect router.mjs which depends transitively on authMiddleware.

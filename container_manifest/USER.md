@@ -1,0 +1,1 @@
+Operator profile: Systems architect and infrastructure engineer. Demands verified code, concrete unit/coverage tests (>=92%), unsparing repository analysis, modular architecture, and structured cloud persistence.

@@ -1,0 +1,8 @@
+# Bun runtime configuration for toolchain-doctor monorepo suite
+[install]
+linker = "hoisted"
+exact = true
+
+[test]
+coverage = true
+coverageThreshold = 0.92

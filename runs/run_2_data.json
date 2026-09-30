@@ -1,0 +1,45 @@
+{
+  "scenarioA": {
+    "status": "ok",
+    "root": "/working_dir/c_17e7a28e08643556/toolchain_doctor/runs/topic2_bun_linker_modes",
+    "hasWorkspaces": true,
+    "lockfileFound": "bun.lock",
+    "configVersion": 1,
+    "configVersionExplicit": true,
+    "defaultLinkerForConfigVersion": "isolated",
+    "bunfigOverride": null,
+    "effectiveLinker": "isolated",
+    "notes": []
+  },
+  "scenarioB": {
+    "status": "ok",
+    "root": "/working_dir/c_17e7a28e08643556/toolchain_doctor/runs/topic2_bun_linker_modes",
+    "hasWorkspaces": true,
+    "lockfileFound": "bun.lock",
+    "configVersion": 1,
+    "configVersionExplicit": true,
+    "defaultLinkerForConfigVersion": "isolated",
+    "bunfigOverride": "hoisted",
+    "effectiveLinker": "hoisted",
+    "notes": []
+  },
+  "cargo": {
+    "status": "ok",
+    "hasCargo": true,
+    "hasRustc": true,
+    "cargoVersion": "cargo 1.78.0",
+    "rustcVersion": "rustc 1.78.0",
+    "hostTriple": "x86_64-unknown-linux-gnu",
+    "targetOs": "linux",
+    "cfgResult": {
+      "status": "HONORED",
+      "flag": "-C linker=true"
+    },
+    "tripleResult": {
+      "status": "HONORED",
+      "flag": "-C linker=true"
+    },
+    "verdict": "cfg()-based linker IS honored on this toolchain (rustc 1.78.0). The cargo#12472 gap does not affect you.",
+    "notes": []
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "root": "/working_dir/c_17e7a28e08643556/toolchain_doctor/runs/topic1_monorepo_catalogs",
+  "scanned": 4,
+  "findings": [
+    {
+      "pkgJson": "package.json",
+      "depType": "devDependencies",
+      "depName": "typescript",
+      "specifier": "catalog:",
+      "form": "catalog-bare",
+      "resolves": true,
+      "resolvedTo": "^5.6.2",
+      "suggestedFix": null
+    },
+    {
+      "pkgJson": "package.json",
+      "depType": "devDependencies",
+      "depName": "esbuild",
+      "specifier": "catalog:infra",
+      "form": "catalog-named",
+      "resolves": true,
+      "resolvedTo": "^0.24.0",
+      "suggestedFix": null
+    },
+    {
+      "pkgJson": "package.json",
+      "depType": "devDependencies",
+      "depName": "vitest",
+      "specifier": "catalog:testing",
+      "form": "catalog-named",
+      "resolves": true,
+      "resolvedTo": "^2.1.1",
+      "suggestedFix": null
+    },
+    {
+      "pkgJson": "package.json",
+      "depType": "devDependencies",
+      "depName": "unresolved-tool",
+      "specifier": "catalog:unknown",
+      "form": "catalog-named",
+      "resolves": false,
+      "resolvedTo": null,
+      "suggestedFix": "missing definition for 'unresolved-tool' in catalogs.unknown"
+    },
+    {
+      "pkgJson": "packages/api/package.json",
+      "depType": "dependencies",
+      "depName": "zod",
+      "specifier": "catalog:",
+      "form": "catalog-bare",
+      "resolves": true,
+      "resolvedTo": "^3.23.8",
+      "suggestedFix": null
+    },
+    {
+      "pkgJson": "packages/api/package.json",
+      "depType": "dependencies",
+      "depName": "@app/shared",
+      "specifier": "workspace:*",
+      "form": "workspace-range",
+      "resolves": true,
+      "resolvedTo": "packages/shared",
+      "suggestedFix": null
+    },
+    {
+      "pkgJson": "packages/shared/package.json",
+      "depType": "dependencies",
+      "depName": "zod",
+      "specifier": "catalog:",
+      "form": "catalog-bare",
+      "resolves": true,
+      "resolvedTo": "^3.23.8",
+      "suggestedFix": null
+    },
+    {
+      "pkgJson": "packages/web/package.json",
+      "depType": "dependencies",
+      "depName": "react",
+      "specifier": "catalog:",
+      "form": "catalog-bare",
+      "resolves": true,
+      "resolvedTo": "^19.0.0",
+      "suggestedFix": null
+    },
+    {
+      "pkgJson": "packages/web/package.json",
+      "depType": "dependencies",
+      "depName": "zod",
+      "specifier": "catalog:",
+      "form": "catalog-bare",
+      "resolves": true,
+      "resolvedTo": "^3.23.8",
+      "suggestedFix": null
+    },
+    {
+      "pkgJson": "packages/web/package.json",
+      "depType": "dependencies",
+      "depName": "@app/shared",
+      "specifier": "workspace:../shared-broken-path",
+      "form": "workspace-path",
+      "resolves": false,
+      "resolvedTo": "packages/shared-broken-path",
+      "suggestedFix": "workspace:../shared"
+    }
+  ],
+  "byForm": {
+    "catalog-bare": 5,
+    "catalog-named": 3,
+    "workspace-range": 1,
+    "workspace-path": 1
+  },
+  "brokenCount": 2,
+  "broken": [
+    {
+      "pkgJson": "package.json",
+      "depType": "devDependencies",
+      "depName": "unresolved-tool",
+      "specifier": "catalog:unknown",
+      "form": "catalog-named",
+      "resolves": false,
+      "resolvedTo": null,
+      "suggestedFix": "missing definition for 'unresolved-tool' in catalogs.unknown"
+    },
+    {
+      "pkgJson": "packages/web/package.json",
+      "depType": "dependencies",
+      "depName": "@app/shared",
+      "specifier": "workspace:../shared-broken-path",
+      "form": "workspace-path",
+      "resolves": false,
+      "resolvedTo": "packages/shared-broken-path",
+      "suggestedFix": "workspace:../shared"
+    }
+  ],
+  "appliedCount": 1
+}
